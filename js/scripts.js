@@ -402,6 +402,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const observer = new IntersectionObserver(
     (entries) => {
+      if (window.innerHeight + Math.round(window.scrollY) >= document.documentElement.scrollHeight - 12) return;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           links.forEach((l) => l.classList.remove("active"));
@@ -421,9 +422,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // Fallback for contact section when scrolled to absolute bottom
   window.addEventListener("scroll", () => {
-    if (window.innerHeight + Math.round(window.scrollY) >= document.body.offsetHeight - 10) {
+    if (window.innerHeight + Math.round(window.scrollY) >= document.documentElement.scrollHeight - 12) {
       links.forEach((l) => l.classList.remove("active"));
+      railLinks.forEach((r) => r.classList.remove("active"));
       if (links.length > 0) links[links.length - 1].classList.add("active");
+      if (railLinks.length > 0) railLinks[railLinks.length - 1].classList.add("active");
     }
   }, { passive: true });
 
@@ -556,80 +559,36 @@ window.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    // 6. About Section Opposing Parallax Planes (Continuous Motion)
+    // 6. About Section Entrance
     gsap.fromTo(".about-text",
-      { opacity: 0, y: 50 },
+      { opacity: 0, y: 28 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.85,
+        duration: 0.7,
         ease: "power3.out",
-        scrollTrigger: { trigger: ".about-text", start: "top 85%", once: true }
+        clearProps: "transform",
+        scrollTrigger: { trigger: ".about-text", start: "top 88%", once: true }
       }
     );
-    gsap.to(".about-text", {
-      yPercent: -8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".about-section",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1.1
-      }
-    });
 
     const quickFacts = document.querySelector(".quick-facts");
     if (quickFacts) {
       gsap.fromTo(quickFacts,
-        { opacity: 0, y: 60 },
+        { opacity: 0, y: 32 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.85,
-          delay: 0.1,
+          duration: 0.7,
+          delay: 0.08,
           ease: "power3.out",
-          scrollTrigger: { trigger: quickFacts, start: "top 85%", once: true }
+          clearProps: "transform",
+          scrollTrigger: { trigger: quickFacts, start: "top 88%", once: true }
         }
       );
-      gsap.to(quickFacts, {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".about-section",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.4
-        }
-      });
     }
 
-    // 7. Skills Categories Opposing Parallax & Pills Stagger
-    const skillCats = document.querySelectorAll(".skills-category");
-    if (skillCats.length >= 2) {
-      // Left category drifts up
-      gsap.to(skillCats[0], {
-        yPercent: -8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".skills-section",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.2
-        }
-      });
-      // Right category drifts down
-      gsap.to(skillCats[1], {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".skills-section",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.5
-        }
-      });
-    }
-
+    // 7. Skills Categories & Pills Stagger
     gsap.utils.toArray(".skills-category").forEach((cat, i) => {
       gsap.fromTo(cat,
         { opacity: 0, y: 35 },
@@ -658,28 +617,19 @@ window.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    // 8. Contact Links Stagger & Drift
+    // 8. Contact Links Stagger
     gsap.fromTo(".contact-link",
-      { opacity: 0, y: 35 },
+      { opacity: 0, y: 24 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.7,
-        stagger: 0.1,
+        duration: 0.65,
+        stagger: 0.08,
         ease: "power3.out",
-        scrollTrigger: { trigger: ".contact-links", start: "top 88%", once: true }
+        clearProps: "transform",
+        scrollTrigger: { trigger: ".contact-links", start: "top 90%", once: true }
       }
     );
-    gsap.to(".contact-links", {
-      yPercent: -6,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".contact-section",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1.2
-      }
-    });
 
     // 9. Section Observer
     const sections = [
