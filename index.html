@@ -51,7 +51,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1/bundled/lenis.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
 </head>
 <body>
   <header class="top-nav">
@@ -67,19 +67,18 @@
   </header>
 
   <canvas id="bg-canvas"></canvas>
+  <div class="living-cyber-bg" aria-hidden="true">
+    <div class="living-torch" id="living-torch"></div>
+    <div class="living-grid-plane"></div>
+  </div>
   <div class="cursor" id="cursor"></div>
   <div class="cursor-trail" id="trail"></div>
   <div class="noise"></div>
   <div class="vignette"></div>
 
-  <main class="main">
-    <div class="corner corner-tr">2026</div>
-    <div class="corner corner-bl">SCROLL</div>
-    <div class="corner corner-br">↓</div>
-
-    <section class="hero" id="hero">
-      <div class="hero-content">
-        <div class="intro">CS Student @ MITE / Mangaluru</div>
+  <main class="main workspace-shell">
+    <aside class="identity-rail" id="hero">
+      <div class="rail-top">
         <h1 class="name" id="name">
           <span class="name-part first-name">
             <span class="char-wrap"><span class="char" data-char="A">A</span></span>
@@ -98,42 +97,89 @@
             <span class="char-wrap"><span class="char" data-char="n">n</span></span>
           </span>
         </h1>
-        <div class="tagline">
-          <span class="word-wrap"><span class="word">Backend Development</span></span>
-          <span class="word-wrap"><span class="word">&nbsp;·&nbsp;</span></span>
-          <span class="word-wrap"><span class="word">Cybersecurity</span></span>
-          <span class="word-wrap"><span class="word">&nbsp;·&nbsp;</span></span>
-          <span class="word-wrap"><span class="word">Blockchain</span></span>
+        <p class="rail-thesis">Building browser tools, self-hosted homelab setups, and backend fundamentals.</p>
+
+        <nav class="rail-nav" aria-label="Section navigation">
+          <a href="#about" class="rail-link active" data-rail="about">
+            <span class="rail-line"></span>
+            <span class="rail-text">01 · About</span>
+          </a>
+          <a href="#skills" class="rail-link" data-rail="skills">
+            <span class="rail-line"></span>
+            <span class="rail-text">02 · Skills</span>
+          </a>
+          <a href="#projects" class="rail-link" data-rail="projects">
+            <span class="rail-line"></span>
+            <span class="rail-text">03 · Projects</span>
+          </a>
+          <a href="#contact" class="rail-link" data-rail="contact">
+            <span class="rail-line"></span>
+            <span class="rail-text">04 · Contact</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <div class="rail-socials">
+          <a href="https://github.com/AksharS07" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/akshar-srijan-863339250/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a>
+          <a href="mailto:aksharsrijan07@gmail.com" aria-label="Email">Email ↗</a>
+        </div>
+        <div class="rail-meta">&copy; 2026 AKSHAR SRIJAN &middot; MANGALURU</div>
+      </div>
+    </aside>
+
+    <div class="content-column">
+    <section class="about-section" id="about">
+      <!-- Architectural Watermark Numeral -->
+      <div class="section-watermark-num" aria-hidden="true">01</div>
+      <!-- Kinetic Blueprint SVG Bracket -->
+      <svg class="blueprint-bracket-svg" viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="blueprint-bracket-path" d="M 0 20 L 1160 20" pathLength="1" stroke="rgba(79, 142, 247, 0.45)" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" />
+        <rect class="blueprint-diamond-node" x="1160" y="20" width="8" height="8" transform="translate(-4, -4) rotate(45 1160 20)" fill="#4f8ef7" />
+      </svg>
+
+      <div class="about-header-row">
+        <div class="section-label-wrap">
+          <span class="section-accent-bar"></span>
+          <div class="section-label" data-scramble>// 01 &middot; ABOUT</div>
+        </div>
+        <div class="bio-toggle" role="group" aria-label="Bio length toggle">
+          <button type="button" class="bio-toggle-btn active" data-bio="short">TL;DR</button>
+          <button type="button" class="bio-toggle-btn" data-bio="long">Deep Dive</button>
         </div>
       </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="section-label">About</div>
-      <h2 class="section-title">Learning &amp; building.</h2>
+      <h2 class="section-title">
+        <span class="section-title-mask"><span class="section-title-line">Learning &amp; building.</span></span>
+      </h2>
       <div class="about-grid">
-        <p class="about-text">
-          I'm an engineering student focused on system architecture, backend development, and leading technical teams. I enjoy breaking down complex problems, designing decoupled microservices, and leading hackathon teams to success. While my high-level system design skills are sharp, I'm currently dedicating my time to mastering core coding fundamentals—building a deep understanding of languages like Java and Python from the ground up. My true passion lies in building scalable backend systems, exploring cybersecurity, and orchestrating AI integrations.
-        </p>
+        <div class="about-copy">
+          <p class="about-text" id="about-text-short">
+            CS student at MITE (Class of 2028) focused on backend fundamentals, Java &amp; Python, and practical side projects like Glance and my Proxmox homelab.
+          </p>
+          <p class="about-text is-hidden" id="about-text-long">
+            I'm an engineering student focused on system architecture, backend development, and leading technical teams. While sharpening core coding fundamentals in Java and Python from the ground up, I spend my time building real tools—like Glance (a Dynamic Island browser extension)—and experimenting with self-hosted Proxmox infrastructure, cybersecurity, and AI integrations.
+          </p>
+        </div>
         <aside class="quick-facts" aria-label="Quick facts">
           <div class="qf-item">
-            <span class="qf-label">// Major</span>
+            <span class="qf-label" data-scramble>// Major</span>
             <span class="qf-value">B.E. Computer Science &amp; Eng.</span>
           </div>
           <div class="qf-item">
-            <span class="qf-label">// Specialization</span>
+            <span class="qf-label" data-scramble>// Specialization</span>
             <span class="qf-value">IoT, Cybersec &amp; Blockchain</span>
           </div>
           <div class="qf-item">
-            <span class="qf-label">// Institution</span>
+            <span class="qf-label" data-scramble>// Institution</span>
             <span class="qf-value">MITE, Mangaluru (Class of 2028)</span>
           </div>
           <div class="qf-item">
-            <span class="qf-label">// Focus</span>
+            <span class="qf-label" data-scramble>// Focus</span>
             <span class="qf-value">Backend &amp; Systems</span>
           </div>
           <div class="qf-item">
-            <span class="qf-label">// Open to</span>
+            <span class="qf-label" data-scramble>// Open to</span>
             <span class="qf-value">Internships &amp; Collabs</span>
           </div>
         </aside>
@@ -141,11 +187,24 @@
     </section>
 
     <section class="skills-section" id="skills">
-      <div class="section-label">Skills</div>
-      <h2 class="section-title">What I'm learning.</h2>
+      <!-- Architectural Watermark Numeral -->
+      <div class="section-watermark-num" aria-hidden="true">02</div>
+      <!-- Kinetic Blueprint SVG Bracket -->
+      <svg class="blueprint-bracket-svg" viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="blueprint-bracket-path" d="M 0 20 L 1160 20" pathLength="1" stroke="rgba(79, 142, 247, 0.45)" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" />
+        <rect class="blueprint-diamond-node" x="1160" y="20" width="8" height="8" transform="translate(-4, -4) rotate(45 1160 20)" fill="#4f8ef7" />
+      </svg>
+
+      <div class="section-label-wrap">
+        <span class="section-accent-bar"></span>
+        <div class="section-label" data-scramble>// 02 &middot; SKILLS &amp; ARCHITECTURE</div>
+      </div>
+      <h2 class="section-title">
+        <span class="section-title-mask"><span class="section-title-line">What I'm learning.</span></span>
+      </h2>
       <div class="skills-categories">
         <div class="skills-category">
-          <div class="skills-category-label">// Languages &amp; Web</div>
+          <div class="skills-category-label" data-scramble>// Languages &amp; Web</div>
           <div class="skills-grid">
             <span class="skill-pill">Python</span>
             <span class="skill-pill">C / C++</span>
@@ -154,7 +213,7 @@
           </div>
         </div>
         <div class="skills-category">
-          <div class="skills-category-label">// Focus Areas</div>
+          <div class="skills-category-label" data-scramble>// Focus Areas</div>
           <div class="skills-grid">
             <span class="skill-pill">Backend Basics</span>
             <span class="skill-pill">Cybersecurity Concepts</span>
@@ -164,14 +223,27 @@
     </section>
 
     <section class="projects-section" id="projects">
+      <!-- Architectural Watermark Numeral -->
+      <div class="section-watermark-num" aria-hidden="true">03</div>
+      <!-- Kinetic Blueprint SVG Bracket -->
+      <svg class="blueprint-bracket-svg" viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="blueprint-bracket-path" d="M 0 20 L 1160 20" pathLength="1" stroke="rgba(79, 142, 247, 0.45)" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" />
+        <rect class="blueprint-diamond-node" x="1160" y="20" width="8" height="8" transform="translate(-4, -4) rotate(45 1160 20)" fill="#4f8ef7" />
+      </svg>
+
       <div class="projects-header">
-        <div class="section-label">Projects &amp; Milestones</div>
-        <button class="selector-toggle" id="selector-toggle" aria-label="Configure displayed repositories" title="Choose which repos to display">
+        <div class="section-label-wrap">
+          <span class="section-accent-bar"></span>
+          <div class="section-label" data-scramble>// 03 &middot; PROJECTS &amp; CODEBASES</div>
+        </div>
+        <button class="selector-toggle" id="selector-toggle" aria-label="Manage Repos — Configure displayed repositories" title="Choose which repos to display">
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.8 2.45"/><path d="M21.37 10.5A10 10 0 0 1 21.5 12"/><path d="M19.07 19.07a10 10 0 0 1-2.45 1.8"/><path d="M13.5 21.37A10 10 0 0 1 12 21.5"/><path d="M4.93 19.07a10 10 0 0 1-1.8-2.45"/><path d="M2.63 13.5A10 10 0 0 1 2.5 12"/><path d="M4.93 4.93a10 10 0 0 1 2.45-1.8"/><path d="M10.5 2.63A10 10 0 0 1 12 2.5"/></svg>
           <span>Manage Repos</span>
         </button>
       </div>
-      <h2 class="section-title" id="projects-title">What I've built.</h2>
+      <h2 class="section-title" id="projects-title">
+        <span class="section-title-mask"><span class="section-title-line">What I've built.</span></span>
+      </h2>
       <div class="projects-grid" id="projects-grid">
         <!-- Dynamically populated by scripts.js -->
       </div>
@@ -185,8 +257,21 @@
     </section>
 
     <section class="contact-section" id="contact">
-      <div class="section-label">Contact</div>
-      <h2 class="section-title contact-title">Let us connect.</h2>
+      <!-- Architectural Watermark Numeral -->
+      <div class="section-watermark-num" aria-hidden="true">04</div>
+      <!-- Kinetic Blueprint SVG Bracket -->
+      <svg class="blueprint-bracket-svg" viewBox="0 0 1200 40" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="blueprint-bracket-path" d="M 0 20 L 1160 20" pathLength="1" stroke="rgba(79, 142, 247, 0.45)" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1" />
+        <rect class="blueprint-diamond-node" x="1160" y="20" width="8" height="8" transform="translate(-4, -4) rotate(45 1160 20)" fill="#4f8ef7" />
+      </svg>
+
+      <div class="section-label-wrap">
+        <span class="section-accent-bar"></span>
+        <div class="section-label" data-scramble>// 04 &middot; TRANSMISSION</div>
+      </div>
+      <h2 class="section-title contact-title">
+        <span class="section-title-mask"><span class="section-title-line">Let's connect.</span></span>
+      </h2>
       <div class="contact-links">
         <a class="contact-link" href="https://github.com/AksharS07" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="contact-link" href="mailto:aksharsrijan07@gmail.com">Email</a>
@@ -198,9 +283,10 @@
       <p class="footer-text">© 2026 Akshar Srijan · Built with HTML, CSS, and JavaScript</p>
       <a class="footer-top magnetic" href="#hero" aria-label="Back to top">Back to top ↑</a>
     </footer>
+    </div>
   </main>
 
   <div class="orbs"></div>
-  <script src="js/scripts.js"></script>
+  <script src="js/scripts.js?v=9"></script>
 </body>
 </html>
