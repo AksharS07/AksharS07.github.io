@@ -1425,47 +1425,19 @@ window.addEventListener("DOMContentLoaded", () => {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
     cards.forEach((card, index) => {
-      // 1. Initial spring reveal
       gsap.fromTo(
         card,
-        { opacity: 0, y: 55, scale: 0.95 },
+        { opacity: 0, y: 32 },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
-          duration: 0.75,
-          delay: Math.min(index * 0.08, 0.4),
+          duration: 0.65,
+          delay: Math.min(index * 0.08, 0.32),
           ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 88%", once: true }
+          clearProps: "transform",
+          scrollTrigger: { trigger: card, start: "top 90%", once: true }
         }
       );
-
-      // 2. Continuous opposing column scrub parallax
-      const isFeatured = card.classList.contains("featured-card");
-      if (isFeatured) {
-        gsap.to(card, {
-          yPercent: -8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.1
-          }
-        });
-      } else {
-        const isOdd = index % 2 === 1;
-        gsap.to(card, {
-          yPercent: isOdd ? 8 : -8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: isOdd ? 1.4 : 1.15
-          }
-        });
-      }
     });
   }
 

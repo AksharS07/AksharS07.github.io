@@ -2270,11 +2270,17 @@ body.no-custom-cursor .cursor-trail {
 
 .featured-card-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
   align-items: start;
   position: relative;
   z-index: 1;
+  min-width: 0;
+}
+
+.featured-card-left,
+.featured-card-right {
+  min-width: 0;
 }
 
 /* Takeover animation overlay for featured card */
@@ -2575,6 +2581,9 @@ body.no-custom-cursor .cursor-trail {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 2.25rem 1rem;
   background: rgba(12, 12, 16, 0.55);
   border-radius: 20px;
@@ -2592,6 +2601,7 @@ body.no-custom-cursor .cursor-trail {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 20px 45px rgba(0, 0, 0, 0.9);
   user-select: none;
   width: 168px;
+  max-width: 100%;
   height: 34px;
   border-radius: 32px;
   transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), 
@@ -2602,7 +2612,7 @@ body.no-custom-cursor .cursor-trail {
 }
 
 .glance-apple-island.is-expanded {
-  width: 400px;
+  width: min(400px, 100%);
   height: 152px;
   border-radius: 26px;
   cursor: default;
@@ -2707,7 +2717,8 @@ body.no-custom-cursor .cursor-trail {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.9);
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   height: 152px;
   box-sizing: border-box;
   display: flex;
@@ -2718,6 +2729,25 @@ body.no-custom-cursor .cursor-trail {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.28s ease 0.13s, transform 0.28s ease 0.13s;
+}
+
+@media (max-width: 640px) {
+  .featured-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .glance-flagship-island-wrap {
+    padding: 1.75rem 0.65rem;
+  }
+  .glance-island-expanded {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .glance-album-art {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+  }
 }
 
 .glance-apple-island.is-expanded .glance-island-expanded {
