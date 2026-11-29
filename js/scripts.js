@@ -380,7 +380,7 @@ window.addEventListener("DOMContentLoaded", () => {
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
 
-  // Improve top-nav & rail-nav transitions with Lenis-powered section scroll.
+  // Improve top-nav, rail-nav, & back-to-top transitions with Lenis-powered scroll.
   const railLinks = [...document.querySelectorAll(".rail-link")];
   document.querySelectorAll('.nav-links a, .rail-link').forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -399,6 +399,18 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  const footerTop = document.querySelector(".footer-top");
+  if (footerTop) {
+    footerTop.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.1 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -809,13 +821,19 @@ window.addEventListener("DOMContentLoaded", () => {
     "glance": "/glance/"
   };
 
+  const REPO_FALLBACK_TAGS = {
+    "proxmox-homelab": ["Proxmox VE", "Tailscale", "Linux"]
+  };
+
   function buildRepoCard(repo, langs) {
     const name = repo.name;
-    const desc = repo.description || "No description provided.";
+    const rawDesc = repo.description || "No description provided.";
+    const desc = rawDesc.replace(/^["“]|["”]$/g, "").trim();
     const url  = repo.html_url;
     const productUrl = PRODUCT_PAGES[name] || null;
+    const displayLangs = langs.length ? langs : (REPO_FALLBACK_TAGS[name] || []);
 
-    const langPills = langs
+    const langPills = displayLangs
       .slice(0, 4)
       .map((l) => `<span class="lang-pill">${l}</span>`)
       .join("");
@@ -846,7 +864,7 @@ window.addEventListener("DOMContentLoaded", () => {
           <p class="repo-overlay-desc">${desc}</p>
         </div>
         <div class="repo-card-footer">
-          ${langs.length ? `<div class="repo-overlay-langs">${langPills}</div>` : ""}
+          ${displayLangs.length ? `<div class="repo-overlay-langs">${langPills}</div>` : ""}
           <div class="repo-overlay-actions">
             ${productBtn}
             <a class="repo-overlay-btn" href="${url}" target="_blank" rel="noopener noreferrer">
@@ -1033,12 +1051,14 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   let glanceCollapseTimeout = null;
+  let glanceLastHoverExpand = 0;
 
   window.glanceExpandIsland = function() {
     clearTimeout(glanceCollapseTimeout);
     glanceCollapseTimeout = null;
     const island = document.getElementById("glance-main-island");
-    if (island) {
+    if (island && !island.classList.contains("is-expanded")) {
+      glanceLastHoverExpand = Date.now();
       island.classList.add("is-expanded");
     }
   };
@@ -1070,8 +1090,10 @@ window.addEventListener("DOMContentLoaded", () => {
     clearTimeout(glanceCollapseTimeout);
     glanceCollapseTimeout = null;
     const island = document.getElementById("glance-main-island");
-    if (island) {
-      island.classList.toggle("is-expanded");
+    if (!island) return;
+    // Prevent mobile tap (mouseenter -> click) or hover+click from immediately collapsing
+    if (!island.classList.contains("is-expanded") || Date.now() - glanceLastHoverExpand < 600) {
+      island.classList.add("is-expanded");
     }
   };
 
